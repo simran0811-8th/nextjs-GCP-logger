@@ -1,7 +1,20 @@
-import type { NextConfig } from "next";
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // Enable standalone output for Docker deployment
+  output: 'standalone',
 
-const nextConfig: NextConfig = {
-  /* config options here */
+  // Disable x-powered-by header for security
+  poweredByHeader: false,
+
+  // Enable React strict mode
+  reactStrictMode: true,
+
+  // Configure logging for production
+  logging: {
+    fetches: {
+      fullUrl: true,
+    },
+  },
 };
 
 export default nextConfig;
